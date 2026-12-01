@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectRow from '../components/ProjectRow.astro';
+import PostRow from '../components/PostRow.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../data/site';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const featured = projects.slice(0, 3);
+
+const posts = (
+  await getCollection('blog', ({ data }) => !data.draft)
+)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+---
+
+<BaseLayout title={site.name}>
+  <section class="intro">
+    <p class="eyebrow">Independent software practice</p>
+    <h1>Technical software for people who run <em>real systems</em>.</h1>
+    <p class="lede">
+      pulpcode designs and builds the unglamorous parts: parsers, accounting
+      engines, search indexes, and the tooling that keeps them honest. Small
+      surfaces, clear invariants, no unnecessary moving parts.
+    </p>
+    <div class="intro-links">
+      <a href="/work">View the work →</a>
+      <a href={`mailto:${site.email}`}>Get in touch →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="selected-work">
+    <div class="section-head">
+      <h2 id="selected-work">Selected work</h2>
+      <a href="/work">All projects</a>
+    </div>
+    <ul class="rows">
+      {
+        featured.map((project, i) => (
+          <li>
+            <ProjectRow project={project} index={i + 1} />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="recent-writing">
+    <div class="section-head">
+      <h2 id="recent-writing">Recent writing</h2>
+      <a href="/blog">All posts</a>
+    </div>
+    <ul class="rows">
+      {
+        posts.map((post, i) => (
+          <li>
+            <PostRow post={post} index={i + 1} />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>

@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatMonthYear } from '../lib/format';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  index?: number;
+}
+
+const { post, index } = Astro.props;
+const padded = String(index ?? 0).padStart(2, '0');
+---
+
+<a class="row" href={`/blog/${post.id}/`}>
+  {index !== undefined && <span class="row-index">{padded}</span>}
+  <span>
+    <span class="row-title">{post.data.title}</span>
+    <span class="row-desc">{post.data.description}</span>
+  </span>
+  <span class="row-meta">{formatMonthYear(post.data.pubDate)}</span>
+</a>

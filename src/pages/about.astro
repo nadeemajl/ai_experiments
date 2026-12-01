@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+import { getCollection } from 'astro:content';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const shipped = projects.filter((p) => p.data.status === 'live').length;
+const stack = [...new Set(projects.flatMap((p) => p.data.stack))].sort();
+---
+
+<BaseLayout
+  title="About"
+  description="pulpcode is an independent software practice focused on technical systems: parsers, data engines, and developer tooling."
+>
+  <div class="about">
+    <p class="eyebrow">About</p>
+    <h1>An independent practice for technical software.</h1>
+
+    <div class="prose">
+      <p>
+        pulpcode is a one-person software practice. I work on systems where the
+        details matter: parsers and compilers, data engines, developer tools,
+        and the infrastructure that keeps them predictable in production.
+      </p>
+      <p>
+        The work tends to be small in surface area and deep in behaviour. A
+        command-line tool that has to be correct on a million-line repository.
+        An accounting engine that cannot lose a cent. A search index that fits
+        in a single file. The goal is always the same: a clear model, honest
+        constraints, and as few moving parts as the problem allows.
+      </p>
+
+      <h2>How I work</h2>
+      <p>
+        Projects start with the invariant that must hold, not the framework
+        that will hold it. I prefer boring dependencies, explicit data models,
+        and tests that describe real failure modes. If a system can be simpler,
+        it usually should be — and if it can be static, it usually should be
+        that too.
+      </p>
+
+      <h2>Background</h2>
+      <p>
+        Over the past decade I have built developer tooling at a large
+        platform company, led backend work for a payments product, and
+        maintained open-source libraries used by other engineering teams. I
+        write about the parts that turned out to be interesting — usually the
+        trade-offs rather than the technology.
+      </p>
+
+      <h2>Working together</h2>
+      <p>
+        I take on a small number of engagements at a time: design reviews,
+        prototype-to-production builds, and rescues of systems that have grown
+        past their original shape. If that sounds like the kind of problem you
+        have, send a note with a short description and a timeline.
+      </p>
+
+      <p>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+    </div>
+
+    <ul class="facts-inline">
+      <li>
+        <span>Focus</span>
+        <span>Developer tooling, data infrastructure, compilers, backend systems</span>
+      </li>
+      <li>
+        <span>Projects</span>
+        <span>{projects.length} public case studies, {shipped} shipped and in use</span>
+      </li>
+      <li>
+        <span>Tools</span>
+        <span>{stack.join(', ')}</span>
+      </li>
+      <li>
+        <span>Elsewhere</span>
+        <span>
+          <a href={site.github} target="_blank" rel="noopener">GitHub</a> · <a href={site.rss}>RSS</a>
+        </span>
+      </li>
+    </ul>
+  </div>
+</BaseLayout>

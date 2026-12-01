@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { id: project.id },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, summary, year, role, stack, status, link, repo } = project.data;
+const { Content } = await render(project);
+
+const statusLabel = {
+  live: 'Shipped',
+  wip: 'In progress',
+  archived: 'Archived',
+}[status];
+---
+
+<BaseLayout title={title} description={summary} type="article">
+  <a class="back" href="/work">← All work</a>
+
+  <header class="project-header">
+    <h1>{title}</h1>
+    <p>{summary}</p>
+  </header>
+
+  <dl class="facts">
+    <div class="fact">
+      <dt>Year</dt>
+      <dd>{year}</dd>
+    </div>
+    <div class="fact">
+      <dt>Role</dt>
+      <dd>{role}</dd>
+    </div>
+    <div class="fact">
+      <dt>Status</dt>
+      <dd>{statusLabel}</dd>
+    </div>
+    <div class="fact">
+      <dt>Stack</dt>
+      <dd>
+        <ul>
+          {stack.map((item) => <li>{item}</li>)}
+        </ul>
+      </dd>
+    </div>
+    {
+      (link || repo) && (
+        <div class="fact">
+          <dt>Links</dt>
+          <dd>
+            {link && (
+              <a href={link} target="_blank" rel="noopener">
+                Live site
+              </a>
+            )}
+            {link && repo && <span aria-hidden="true"> · </span>}
+            {repo && (
+              <a href={repo} target="_blank" rel="noopener">
+                Source
+              </a>
+            )}
+          </dd>
+        </div>
+      )
+    }
+  </dl>
+
+  <div class="prose">
+    <Content />
+  </div>
+
+  <nav class="pager" aria-label="Project navigation">
+    <a class="next" href="/work">All projects →</a>
+  </nav>
+</BaseLayout>

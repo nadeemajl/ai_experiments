@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  index?: number;
+}
+
+const { project, index } = Astro.props;
+const { title, summary, year, stack } = project.data;
+const padded = String(index ?? 0).padStart(2, '0');
+---
+
+<a class="row" href={`/work/${project.id}/`}>
+  {index !== undefined && <span class="row-index">{padded}</span>}
+  <span>
+    <span class="row-title">{title}</span>
+    <span class="row-desc">{summary}</span>
+  </span>
+  <span class="row-meta">{stack[0]} · {year}</span>
+</a>

@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectRow from '../../components/ProjectRow.astro';
+import { getCollection } from 'astro:content';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<BaseLayout
+  title="Work"
+  description="Selected software projects: static analysis, accounting infrastructure, local-first search, delivery systems, and data visualisation."
+>
+  <div class="page-head">
+    <h1>Work</h1>
+    <p>
+      A selection of systems built end to end — designed, implemented, and kept
+      running. Each project page covers the problem, the approach, and what
+      came out of it.
+    </p>
+  </div>
+
+  <ul class="rows">
+    {
+      projects.map((project, i) => (
+        <li>
+          <ProjectRow project={project} index={i + 1} />
+        </li>
+      ))
+    }
+  </ul>
+</BaseLayout>

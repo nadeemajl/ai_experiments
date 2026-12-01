@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostRow from '../../components/PostRow.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (
+  await getCollection('blog', ({ data }) => !data.draft)
+).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout
+  title="Writing"
+  description="Essays and notes on software engineering, performance, tooling, and the trade-offs behind building small systems."
+>
+  <div class="page-head">
+    <h1>Writing</h1>
+    <p>
+      Notes on software engineering: tools, trade-offs, and the details that
+      only show up in production. Longer pieces, published occasionally.
+    </p>
+  </div>
+
+  <ul class="rows">
+    {
+      posts.map((post, i) => (
+        <li>
+          <PostRow post={post} index={i + 1} />
+        </li>
+      ))
+    }
+  </ul>
+</BaseLayout>
