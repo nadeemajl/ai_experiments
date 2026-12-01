@@ -1,6 +1,12 @@
 node_modules/
 dist/
 .astro/
+# Impeccable tooling installed per machine with `npx impeccable install`.
+.opencode/skills/impeccable
+.opencode/commands/impeccable.md
+
+# Impeccable local reports and screenshots.
+.impeccable/
 .env
 .env.production
 .DS_Store

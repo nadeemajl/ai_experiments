@@ -27,8 +27,8 @@ const posts = (
       surfaces, clear invariants, no unnecessary moving parts.
     </p>
     <div class="intro-links">
-      <a href="/work">View the work →</a>
-      <a href={`mailto:${site.email}`}>Get in touch →</a>
+      <a class="primary" href={`mailto:${site.email}?subject=Project%20enquiry`}>Email {site.email}</a>
+      <a href="/work">See the work →</a>
     </div>
   </section>
 
@@ -63,4 +63,9 @@ const posts = (
       }
     </ul>
   </section>
+
+  <p class="availability">
+    Taking on a small number of engagements. Send a short description and a
+    timeline to <a href={`mailto:${site.email}?subject=Project%20enquiry`}>{site.email}</a>.
+  </p>
 </BaseLayout>

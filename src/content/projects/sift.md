@@ -1,6 +1,6 @@
 ---
 title: Sift
-summary: Local-first full-text search over personal notes, built on SQLite FTS5 with an incremental indexer and a WASM build.
+summary: Local-first search over 40,000 notes in one SQLite file; nothing leaves the machine.
 year: 2025
 role: Design, implementation
 stack: [Rust, SQLite, WASM]

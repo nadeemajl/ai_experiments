@@ -10,7 +10,7 @@
   --surface: #ffffff;
   --fg: #17160f;
   --muted: #6b675c;
-  --faint: #8f8b7f;
+  --faint: #767268;
   --line: #e3dfd4;
   --accent: #b4420f;
   --accent-soft: #f4e4d8;
@@ -46,7 +46,7 @@
     --surface: #191917;
     --fg: #eae7dd;
     --muted: #a5a196;
-    --faint: #77736a;
+    --faint: #8a867a;
     --line: #2c2b26;
     --accent: #ea8a5f;
     --accent-soft: #2b201a;
@@ -319,6 +319,34 @@ main {
 
 .intro-links a:hover {
   border-color: var(--accent);
+}
+
+.intro-links a.primary {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.intro-links a.primary:hover {
+  color: var(--fg);
+  border-color: var(--fg);
+}
+
+.availability {
+  max-width: 46rem;
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.availability a {
+  color: var(--fg);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 0.1rem;
+}
+
+.availability a:hover {
+  color: var(--accent);
 }
 
 .section-head {

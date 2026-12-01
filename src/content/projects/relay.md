@@ -1,6 +1,6 @@
 ---
 title: Relay
-summary: A webhook delivery service that guarantees at-least-once delivery with exponential backoff, signing, and a replay log.
+summary: At-least-once webhook delivery at 300k a day, p99 dispatch under 300ms.
 year: 2024
 role: Backend, operations
 stack: [TypeScript, Node, Redis, Postgres]

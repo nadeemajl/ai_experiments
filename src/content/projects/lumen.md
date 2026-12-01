@@ -1,6 +1,6 @@
 ---
 title: Lumen
-summary: A tiny charting library for crisp, accessible dashboards — no runtime framework, no virtual DOM, just SVG.
+summary: A 12 kB SVG charting library with accessible, server-renderable charts.
 year: 2024
 role: Design, frontend
 stack: [TypeScript, SVG, Vite]

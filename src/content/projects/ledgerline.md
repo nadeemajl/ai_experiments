@@ -1,6 +1,6 @@
 ---
 title: Ledgerline
-summary: A small, correct double-entry accounting engine with an append-only journal and a queryable balance API.
+summary: Double-entry accounting with balanced postings enforced in the database; no cached balances.
 year: 2025
 role: Architecture, backend
 stack: [Go, Postgres, gRPC]

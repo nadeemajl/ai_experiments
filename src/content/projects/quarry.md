@@ -1,6 +1,6 @@
 ---
 title: Quarry
-summary: A static analysis CLI that finds dead code and unsafe patterns in large TypeScript codebases without a full type check.
+summary: Finds dead exports in a 1.4M-line repo in 2.8s, cold — no type check required.
 year: 2026
 role: Design, implementation
 stack: [Rust, Tree-sitter, CLI]

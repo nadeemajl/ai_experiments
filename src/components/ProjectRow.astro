@@ -12,7 +12,7 @@ const padded = String(index ?? 0).padStart(2, '0');
 ---
 
 <a class="row" href={`/work/${project.id}/`}>
-  {index !== undefined && <span class="row-index">{padded}</span>}
+  {index !== undefined && <span class="row-index" aria-hidden="true">{padded}</span>}
   <span>
     <span class="row-title">{title}</span>
     <span class="row-desc">{summary}</span>
