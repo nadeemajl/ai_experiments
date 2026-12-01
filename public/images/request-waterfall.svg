@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 680" width="700" height="680" role="img" aria-labelledby="chart-title chart-desc">
+  <title id="chart-title">Where a 1.42 second dashboard load went</title>
+  <desc id="chart-desc">Bar chart of a cold dashboard load: DNS 40 milliseconds, connect 90, TLS 140, server think time 750, download 400.</desc>
+
+  <rect width="700" height="680" rx="6" fill="#1b1a17" />
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">
+    <text x="40" y="58" fill="#eae7dd" font-size="29" font-weight="600" letter-spacing="-0.5">Where the 1.42 s went</text>
+    <text x="40" y="88" fill="#a5a196" font-size="17">GET /dashboard · cold connection</text>
+
+    <!-- DNS -->
+    <text x="40" y="158" fill="#ddd9cf" font-size="21">DNS</text>
+    <text x="660" y="158" fill="#a5a196" font-size="20" text-anchor="end">40 ms</text>
+    <rect x="40" y="174" width="33" height="16" rx="2" fill="#8a867a" />
+
+    <!-- Connect -->
+    <text x="40" y="254" fill="#ddd9cf" font-size="21">Connect</text>
+    <text x="660" y="254" fill="#a5a196" font-size="20" text-anchor="end">90 ms</text>
+    <rect x="40" y="270" width="74" height="16" rx="2" fill="#a5a196" />
+
+    <!-- TLS -->
+    <text x="40" y="350" fill="#ddd9cf" font-size="21">TLS</text>
+    <text x="660" y="350" fill="#a5a196" font-size="20" text-anchor="end">140 ms</text>
+    <rect x="40" y="366" width="116" height="16" rx="2" fill="#9dbdf0" />
+
+    <!-- Server think -->
+    <text x="40" y="446" fill="#eae7dd" font-size="21" font-weight="600">Server think</text>
+    <text x="660" y="446" fill="#ea8a5f" font-size="20" text-anchor="end">750 ms</text>
+    <rect x="40" y="462" width="620" height="16" rx="2" fill="#ea8a5f" />
+
+    <!-- Download -->
+    <text x="40" y="542" fill="#ddd9cf" font-size="21">Download</text>
+    <text x="660" y="542" fill="#a5a196" font-size="20" text-anchor="end">400 ms</text>
+    <rect x="40" y="558" width="331" height="16" rx="2" fill="#b8d48a" />
+
+    <text x="40" y="640" fill="#a5a196" font-size="17">The client waits through all five. The server sees<tspan x="40" dy="24">only the orange segment.</tspan></text>
+  </g>
+</svg>

@@ -6,7 +6,6 @@ export default defineConfig({
     shikiConfig: {
       // Token colours come from CSS variables so code blocks follow the theme.
       theme: 'css-variables',
-      wrap: true,
     },
   },
 });
