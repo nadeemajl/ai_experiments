@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import { formatDate, isoDate, readingTime } from '../../lib/format';
+import { slugify, sortByDate } from '../../lib/taxonomy';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
@@ -17,12 +18,12 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { title, description, pubDate, tags } = post.data;
+const { title, description, pubDate, category, tags } = post.data;
 const { Content } = await render(post);
 
-const posts = (
-  await getCollection('blog', ({ data }) => !data.draft)
-).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const posts = sortByDate(
+  await getCollection('blog', ({ data }) => !data.draft),
+);
 
 const index = posts.findIndex((entry) => entry.id === post.id);
 const newer = index > 0 ? posts[index - 1] : undefined;
@@ -37,6 +38,7 @@ const minutes = readingTime(post.body);
     <header class="post-header">
       <h1>{title}</h1>
       <p class="post-meta">
+        <a href={`/blog/category/${slugify(category)}/`}>{category}</a>
         <time datetime={isoDate(pubDate)}>{formatDate(pubDate)}</time>
         <span>{minutes} min read</span>
       </p>
@@ -45,7 +47,9 @@ const minutes = readingTime(post.body);
         tags.length > 0 && (
           <ul class="tags">
             {tags.map((tag) => (
-              <li>{tag}</li>
+              <li>
+                <a href={`/blog/tag/${slugify(tag)}/`}>{tag}</a>
+              </li>
             ))}
           </ul>
         )

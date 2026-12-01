@@ -2,6 +2,7 @@
 title: A static site is a good default
 description: Most sites do not need a database, a server, or a runtime. Starting from static files is not a limitation — it is a decision you can revisit later.
 pubDate: 2026-10-22
+category: Web
 tags: [web, architecture]
 ---
 

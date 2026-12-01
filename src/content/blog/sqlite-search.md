@@ -2,6 +2,7 @@
 title: Notes on building a search index in SQLite
 description: FTS5 is fast, boring, and embarrassingly capable. A few notes from building local search over tens of thousands of documents.
 pubDate: 2026-09-30
+category: Tooling
 tags: [sqlite, search, rust]
 ---
 

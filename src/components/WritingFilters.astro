@@ -1,0 +1,50 @@
+---
+import type { Term } from '../lib/taxonomy';
+
+interface Props {
+  categories: Term[];
+  tags: Term[];
+  active?: { kind: 'category' | 'tag'; slug: string };
+}
+
+const { categories, tags, active } = Astro.props;
+const isActive = (kind: 'category' | 'tag', slug: string) =>
+  active?.kind === kind && active.slug === slug;
+---
+
+<nav class="terms" aria-label="Browse writing by category or tag">
+  <div class="term-group">
+    <span class="term-label">Categories</span>
+    <ul class="term-list">
+      {
+        categories.map((term) => (
+          <li>
+            <a
+              href={`/blog/category/${term.slug}/`}
+              aria-current={isActive('category', term.slug) ? 'page' : undefined}
+            >
+              {term.name} <span class="term-count">{term.count}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <div class="term-group">
+    <span class="term-label">Tags</span>
+    <ul class="term-list">
+      {
+        tags.map((term) => (
+          <li>
+            <a
+              href={`/blog/tag/${term.slug}/`}
+              aria-current={isActive('tag', term.slug) ? 'page' : undefined}
+            >
+              {term.name} <span class="term-count">{term.count}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</nav>

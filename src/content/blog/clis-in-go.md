@@ -2,6 +2,7 @@
 title: Why I still write CLIs in Go
 description: Single binaries, fast startup, and a standard library that is boring in the best way. Go remains my default for tools that ship to other people's machines.
 pubDate: 2026-11-18
+category: Tooling
 tags: [go, tooling, cli]
 ---
 

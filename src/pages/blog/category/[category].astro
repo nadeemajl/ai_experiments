@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostRow from '../../../components/PostRow.astro';
+import WritingFilters from '../../../components/WritingFilters.astro';
+import { getCollection } from 'astro:content';
+import {
+  collectCategories,
+  collectTags,
+  slugify,
+  sortByDate,
+  type Term,
+} from '../../../lib/taxonomy';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return collectCategories(posts).map((term) => ({
+    params: { category: term.slug },
+    props: { term },
+  }));
+}
+
+interface Props {
+  term: Term;
+}
+
+const { term } = Astro.props;
+const allPosts = sortByDate(
+  await getCollection('blog', ({ data }) => !data.draft),
+);
+const posts = allPosts.filter(
+  (post) => slugify(post.data.category) === term.slug,
+);
+const categories = collectCategories(allPosts);
+const tags = collectTags(allPosts);
+---
+
+<BaseLayout
+  title={`Category: ${term.name}`}
+  description={`${posts.length} ${posts.length === 1 ? 'post' : 'posts'} in the ${term.name} category on software engineering, tooling, and performance.`}
+>
+  <a class="back" href="/blog">← All writing</a>
+
+  <div class="page-head">
+    <h1>{term.name}</h1>
+    <p>{posts.length} {posts.length === 1 ? 'post' : 'posts'} in this category.</p>
+  </div>
+
+  <WritingFilters
+    categories={categories}
+    tags={tags}
+    active={{ kind: 'category', slug: term.slug }}
+  />
+
+  <ul class="rows">
+    {
+      posts.map((post, i) => (
+        <li>
+          <PostRow post={post} index={i + 1} />
+        </li>
+      ))
+    }
+  </ul>
+
+  <nav class="pager pager-list" aria-label="Category navigation">
+    <a href="/blog">← All writing</a>
+  </nav>
+</BaseLayout>

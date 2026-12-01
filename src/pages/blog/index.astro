@@ -1,11 +1,15 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostRow from '../../components/PostRow.astro';
+import WritingFilters from '../../components/WritingFilters.astro';
 import { getCollection } from 'astro:content';
+import { collectCategories, collectTags, sortByDate } from '../../lib/taxonomy';
 
-const posts = (
-  await getCollection('blog', ({ data }) => !data.draft)
-).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const posts = sortByDate(
+  await getCollection('blog', ({ data }) => !data.draft),
+);
+const categories = collectCategories(posts);
+const tags = collectTags(posts);
 ---
 
 <BaseLayout
@@ -19,6 +23,8 @@ const posts = (
       only show up in production. Longer pieces, published occasionally.
     </p>
   </div>
+
+  <WritingFilters categories={categories} tags={tags} />
 
   <ul class="rows">
     {

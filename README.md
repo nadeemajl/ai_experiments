@@ -23,7 +23,7 @@ Requires Node 22.23+ (Astro 7).
 
 ```text
 src/
-├── components/       Header, footer, list rows
+├── components/       Header, footer, list rows, writing filters
 ├── content/
 │   ├── blog/         Markdown posts
 │   └── projects/     Markdown case studies
@@ -31,10 +31,11 @@ src/
 ├── data/site.ts      Name, description, email, links
 ├── layouts/          Base HTML document
 ├── lib/format.ts     Date and reading-time helpers
+├── lib/taxonomy.ts   Tag/category collection and slugs
 ├── pages/
 │   ├── index.astro
 │   ├── work/         Index + dynamic project pages
-│   ├── blog/         Index + dynamic post pages
+│   ├── blog/         Index, posts, tag and category pages
 │   ├── about.astro
 │   ├── 404.astro
 │   └── rss.xml.ts
@@ -52,6 +53,7 @@ Create `src/content/blog/my-post.md`:
 title: My post
 description: One sentence for the index and meta tags.
 pubDate: 2026-12-01
+category: Tooling
 tags: [notes]
 draft: false
 ---
@@ -60,6 +62,10 @@ Body in Markdown.
 ```
 
 The route is generated at `/blog/my-post/`; the filename becomes the slug.
+The category and every tag get their own index at `/blog/category/<category>/`
+and `/blog/tag/<tag>/`, using URL-safe slugs derived from the label. Tags and
+categories are collected from published posts automatically, so no registry
+needs updating.
 
 ### A project
 

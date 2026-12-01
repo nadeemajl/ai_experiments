@@ -2,6 +2,7 @@
 title: Measuring the cost of a request
 description: You do not need a distributed tracing platform to find slow paths. You need a timestamp at the edges and the discipline to look at the gap.
 pubDate: 2026-08-14
+category: Performance
 tags: [performance, observability]
 ---
 
